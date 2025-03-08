@@ -1,5 +1,5 @@
-import clsx from "clsx";
-import { useStore } from "effector-react";
+import clsx from 'clsx';
+import { useStore } from 'effector-react';
 import {
   lazy,
   Suspense,
@@ -7,19 +7,23 @@ import {
   useEffect,
   useRef,
   useState,
-} from "react";
-import Button from "../../Components/Button";
-import DragListItem from "../../Components/DragListItem";
-import Panel from "../../Components/Panel";
-import useDragDrop from "../../Hooks/useDragDrop";
-import useScroll from "../../Hooks/useScroll";
-import { $autoExecute } from "../../Store/autoExecute";
-import { clearExercise, setSelectedExercise } from "../../Store/events";
-import { $exerciseData, getExercisesRequestFx } from "../../Store/exercise";
-import style from "./FormExecuteExercise.module.css";
+} from 'react';
+import Button from '../../Components/Button';
+import DragListItem from '../../Components/DragListItem';
+import Panel from '../../Components/Panel';
+import useDragDrop from '../../Hooks/useDragDrop';
+import useScroll from '../../Hooks/useScroll';
+import { $autoExecute } from '../../Store/autoExecute';
+import {
+  getExecuteExerciseFx,
+  setExecuteExerciseFx,
+} from '../../Store/effects';
+import { clearExercise, setSelectedExercise } from '../../Store/events';
+import { $exerciseData, getExercisesRequestFx } from '../../Store/exercise';
+import style from './FormExecuteExercise.module.css';
 
-const SelectList = lazy(() => import("../../Components/SelectList"));
-const Spoiler = lazy(() => import("../../Components/Spoiler"));
+const SelectList = lazy(() => import('../../Components/SelectList'));
+const Spoiler = lazy(() => import('../../Components/Spoiler'));
 
 function FormExecuteExercise() {
   const {
@@ -30,11 +34,14 @@ function FormExecuteExercise() {
   const handleSelect = useCallback(
     (selectedType: number | string) => {
       const findExercise = listExercise.find(
-        ({ link }) => selectedType === link
+        ({ link }) => selectedType === link,
       );
-      if (findExercise) setSelectedExercise(findExercise);
+      if (findExercise) {
+        setSelectedExercise(findExercise);
+        setExecuteExerciseFx(findExercise);
+      }
     },
-    [listExercise]
+    [listExercise],
   );
 
   const [isSpoilered, setIsSpoilered] = useState(false);
@@ -43,7 +50,7 @@ function FormExecuteExercise() {
     () => () => {
       clearExercise();
     },
-    []
+    [],
   );
 
   const {
@@ -62,16 +69,17 @@ function FormExecuteExercise() {
 
   useEffect(() => {
     getExercisesRequestFx();
+    getExecuteExerciseFx();
   }, []);
 
   return (
     <Panel
       className={style.executePage}
-      title={
+      title={(
         <span ref={panelHeaderRef}>
           Настроить автоматический запуск упражнений
         </span>
-      }
+      )}
     >
       <Suspense fallback="Загрузка...">
         <Button
@@ -94,9 +102,9 @@ function FormExecuteExercise() {
             <Spoiler
               captionRenderFn={null}
               style={{
-                "--spoiler-body-margin": "1rem 0 0",
-                "--spoiler-border-radius": "0.45rem",
-                "--height-spoiler": "calc(100vh - 4rem)",
+                '--spoiler-body-margin': '1rem 0 0',
+                '--spoiler-border-radius': '0.45rem',
+                '--height-spoiler': 'calc(100vh - 4rem)',
               }}
               className={style.executePageSpoiler}
               onClick={() => {
@@ -113,10 +121,13 @@ function FormExecuteExercise() {
                     onSelect={handleSelect}
                     title="Список упражнений для выбора"
                     data={listExercise.map(({ link, title }) => ({
-                      id: link ?? "",
+                      id: link ?? '',
                       children: () => title,
                     }))}
-                    style={{ "--select-label-cursor": "pointer" }}
+                    style={{ '--select-label-cursor': 'pointer' }}
+                    defaultSelectIndexes={
+                      new Set(selectedAutoExercise.map(({ link }) => link))
+                    }
                   />
                 </div>
               </div>
@@ -127,15 +138,17 @@ function FormExecuteExercise() {
             title="Список выбранных упражнений"
             className={clsx(
               style.executePageSelectedExercises,
-              style.executePageSelectedList
+              style.executePageSelectedList,
             )}
             style={{
-              "--select-label-padding": 0,
-              "--select-label-box-shadow": "none",
-              "--select-label-border-radius": "0.5rem",
+              '--select-label-padding': 0,
+              '--select-label-box-shadow': 'none',
+              '--select-label-border-radius': '0.5rem',
             }}
-            data={selectedAutoExercise.map(({ link, title, img, action }) => ({
-              id: link ?? "",
+            data={selectedAutoExercise.map(({
+              link, title, img, action,
+            }) => ({
+              id: link ?? '',
               children: (titleId, descriptionId) => (
                 <DragListItem
                   action={action}
@@ -159,7 +172,7 @@ function FormExecuteExercise() {
           type="button"
           disabled={isScrolling}
         >
-          {isBottom ? "Вверх" : "Вниз"}
+          {isBottom ? 'Вверх' : 'Вниз'}
         </Button>
       )}
     </Panel>

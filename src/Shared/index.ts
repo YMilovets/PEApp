@@ -1,3 +1,3 @@
-import createNotification from './createNotification';
+export { default as createNotification } from './createNotification';
 
-export default createNotification;
+export const EXECUTE_EXERCISE_STORE = 'executedTasks';

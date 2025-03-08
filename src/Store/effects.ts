@@ -1,5 +1,5 @@
 import { createEffect } from 'effector';
-import { getAllExercises } from './database';
+import { fetchExecuteExercise, setExecuteExercise } from './database';
 
 export const getExercisesRequestFx = createEffect(async () => {
   const url = `${import.meta.env.VITE_GLOBAL_API}/${
@@ -7,12 +7,6 @@ export const getExercisesRequestFx = createEffect(async () => {
   }`;
   const exercises = await fetch(url);
   return exercises.json();
-});
-
-export const getExercisesCachedFx = createEffect(async () => {
-  const exercises = await getAllExercises();
-  if (exercises.length <= 0) throw new Error('0x000');
-  return exercises;
 });
 
 export const getTokenAuth = createEffect(async (params: FormData) => {
@@ -50,3 +44,7 @@ export const sendNewImageExercise = createEffect(
     return result.json();
   },
 );
+
+export const setExecuteExerciseFx = createEffect(setExecuteExercise);
+
+export const getExecuteExerciseFx = createEffect(fetchExecuteExercise);

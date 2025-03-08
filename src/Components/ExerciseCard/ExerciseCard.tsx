@@ -2,18 +2,14 @@ import clsx from 'clsx';
 import { ChangeEvent, useCallback, useState } from 'react';
 import { useEvent } from 'effector-react';
 import { useNavigate } from 'react-router-dom';
-import useCycle from '../../Hooks/useCycle';
-import { CycleStatus } from '../../Hooks/types';
-
-import { Input, InputGroup, InputLabel } from '../InputGroup';
-import Spoiler from '../Spoiler';
-import ExerciseCardTimer from './ExerciseCardTimer';
-
-import createNotification from '../../Shared';
-import { setDelayExercise, setVolumeNotification } from '../../Store/events';
-
 import { ExerciseProps } from './ExerciseCard.type';
-
+import useCycle from '../../Hooks/useCycle';
+import { Input, InputGroup, InputLabel } from '../InputGroup';
+import { setDelayExercise, setVolumeNotification } from '../../Store/events';
+import Spoiler from '../Spoiler';
+import { CycleStatus } from '../../Hooks/types';
+import ExerciseCardTimer from './ExerciseCardTimer';
+import { createNotification } from '../../Shared';
 import style from './ExerciseCard.module.css';
 
 export default function ExerciseCard({
@@ -41,7 +37,7 @@ export default function ExerciseCard({
     } catch (error) {
       setMessage((error as Error).message);
     }
-  }, [navigate, title]);
+  }, [title]);
 
   const {
     start, step, status, time, play,
@@ -65,7 +61,7 @@ export default function ExerciseCard({
     } catch (error) {
       setMessage((error as Error).message);
     }
-  }, [start, title]);
+  }, [title]);
 
   const changeDelayExercise = useEvent(setDelayExercise);
   const handleChangeDelay = useCallback(

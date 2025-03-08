@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 
 type SelectListData = {
   id: number | string;
@@ -12,4 +12,5 @@ export interface SelectListProps {
   onSelect?: (selectId: string | number) => void;
   isDisableSelected?: boolean;
   title?: string;
+  defaultSelectIndexes?: Set<string | number | undefined>;
 }

@@ -1,9 +1,8 @@
 import {
   combine, createStore, restore, sample,
 } from 'effector';
-import { ExerciseItem, ExerciseItemRequest, ExerciseItemStore } from '../Types';
-import { removeAllExercises, setExercise } from './database';
-import { getExercisesCachedFx, getExercisesRequestFx, sendNewExercise } from './effects';
+import { ExerciseItem, ExerciseItemStore } from '../Types';
+import { getExercisesRequestFx, sendNewExercise } from './effects';
 import {
   getSelectedExerciseEvent,
   setDelayExercise,
@@ -20,15 +19,7 @@ const $exerciseStore = createStore<ExerciseItemStore>({
   exerciseDelay: 0,
   volume: 100,
 })
-  .on(getExercisesRequestFx.doneData, (state, payload) => {
-    removeAllExercises();
-    payload.forEach((exerciseRecord: ExerciseItemRequest) => setExercise(exerciseRecord));
-    return {
-      ...state,
-      listExercise: exercisesRequestFacades(payload),
-    };
-  })
-  .on(getExercisesCachedFx.doneData, (state, payload) => ({
+  .on(getExercisesRequestFx.doneData, (state, payload) => ({
     ...state,
     listExercise: exercisesRequestFacades(payload),
   }))
@@ -53,20 +44,15 @@ const $exerciseStore = createStore<ExerciseItemStore>({
   }));
 
 sample({
-  clock: getExercisesCachedFx.failData,
-  target: updateErrorEvent,
-});
-
-sample({
   clock: getExercisesRequestFx.failData,
-  target: getExercisesCachedFx,
+  target: updateErrorEvent,
 });
 
 sample({ clock: sendNewExercise.doneData, target: getExercisesRequestFx });
 
 const $exerciseData = combine({
   loading: getExercisesRequestFx.pending,
-  error: restore(getExercisesCachedFx.failData, null),
+  error: restore(getExercisesRequestFx.failData, null),
   exerciseData: $exerciseStore,
 });
 

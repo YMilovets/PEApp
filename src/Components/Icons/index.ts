@@ -6,5 +6,10 @@ import PasteIcon from './PasteIcon';
 import SearchIcon from './SearchIcon';
 
 export {
-  MenuIcon, BackwardIcon, ForwardIcon, SearchIcon, CloseIcon, PasteIcon,
+	BackwardIcon,
+	CloseIcon,
+	ForwardIcon,
+	MenuIcon,
+	PasteIcon,
+	SearchIcon,
 };

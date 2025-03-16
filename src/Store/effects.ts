@@ -1,48 +1,61 @@
 import { createEffect } from 'effector';
+
 import { fetchExecuteExercise, setExecuteExercise } from './database';
 
 export const getExercisesRequestFx = createEffect(async () => {
-  const url = `${import.meta.env.VITE_GLOBAL_API}/${
-    import.meta.env.VITE_GLOBAL_FILE
-  }`;
-  const exercises = await fetch(url);
-  return exercises.json();
+	const url = `${import.meta.env.VITE_GLOBAL_API}/${
+		import.meta.env.VITE_GLOBAL_FILE
+	}`;
+	const exercises = await fetch(url);
+	return exercises.json();
 });
 
 export const getTokenAuth = createEffect(async (params: FormData) => {
-  const url = `${import.meta.env.VITE_LOCAL_API}/auth`;
-  const token = await fetch(url, { method: 'POST', body: params });
-  return token.json();
+	const url = `${import.meta.env.VITE_LOCAL_API}/auth`;
+	const token = await fetch(url, { method: 'POST', body: params });
+	return token.json();
 });
 
 export const sendNewExercise = createEffect(
-  async ({ formData, token }: { formData: FormData | null; token: string }) => {
-    const url = `${import.meta.env.VITE_LOCAL_API}/add`;
+	async ({
+		formData,
+		token,
+	}: {
+		formData: FormData | null;
+		token: string;
+	}) => {
+		const url = `${import.meta.env.VITE_LOCAL_API}/add`;
 
-    const result = await fetch(url, {
-      method: 'POST',
-      body: formData,
-      headers: new Headers({
-        Authorization: `Bearer ${token}`,
-      }),
-    });
-    return result.json();
-  },
+		const result = await fetch(url, {
+			method: 'POST',
+			body: formData,
+			headers: new Headers({
+				Authorization: `Bearer ${token}`,
+			}),
+		});
+		return result.json();
+	},
 );
 
 export const sendNewImageExercise = createEffect(
-  async ({ formData, token }: { formData: FormData | null; token: string }) => {
-    const url = `${import.meta.env.VITE_LOCAL_API}/imageload`;
+	async ({
+		formData,
+		token,
+	}: {
+		formData: FormData | null;
+		token: string;
+	}) => {
+		const url = `${import.meta.env.VITE_LOCAL_API}/imageload`;
 
-    const result = await fetch(url, {
-      method: 'POST',
-      body: formData,
-      headers: new Headers({
-        Authorization: `Bearer ${token}`,
-      }),
-    });
-    return result.json();
-  },
+		const result = await fetch(url, {
+			method: 'POST',
+			body: formData,
+			headers: new Headers({
+				Authorization: `Bearer ${token}`,
+			}),
+		});
+		return result.json();
+	},
 );
 
 export const setExecuteExerciseFx = createEffect(setExecuteExercise);

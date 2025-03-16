@@ -1,59 +1,60 @@
-import {
-  combine, createStore, restore, sample,
-} from 'effector';
+import { combine, createStore, restore, sample } from 'effector';
+
+import exercisesRequestFacades from '../Facades/exercisesRequestFacades';
 import { ExerciseItem, ExerciseItemStore } from '../Types';
+
 import { getExercisesRequestFx, sendNewExercise } from './effects';
 import {
-  getSelectedExerciseEvent,
-  setDelayExercise,
-  setSliderPos,
-  setVolumeNotification,
-  updateErrorEvent,
+	getSelectedExerciseEvent,
+	setDelayExercise,
+	setSliderPos,
+	setVolumeNotification,
+	updateErrorEvent,
 } from './events';
-import exercisesRequestFacades from '../Facades/exercisesRequestFacades';
 
 const $exerciseStore = createStore<ExerciseItemStore>({
-  listExercise: [],
-  selectedExercise: null,
-  sliderPos: 0,
-  exerciseDelay: 0,
-  volume: 100,
+	listExercise: [],
+	selectedExercise: null,
+	sliderPos: 0,
+	exerciseDelay: 0,
+	volume: 100,
 })
-  .on(getExercisesRequestFx.doneData, (state, payload) => ({
-    ...state,
-    listExercise: exercisesRequestFacades(payload),
-  }))
-  .on(setSliderPos, (state, payload) => ({ ...state, sliderPos: payload }))
-  .on(getSelectedExerciseEvent, (state, payload) => {
-    const findSelectedExercise: ExerciseItem = state.listExercise.find(
-      ({ link }: ExerciseItem) => link === payload,
-    ) ?? state.listExercise[0];
-    return {
-      ...state,
-      selectedExercise: findSelectedExercise,
-      exerciseDelay: findSelectedExercise?.delay_exercise ?? 0,
-    };
-  })
-  .on(setDelayExercise, (state, payload) => ({
-    ...state,
-    exerciseDelay: payload,
-  }))
-  .on(setVolumeNotification, (state, volPayload) => ({
-    ...state,
-    volume: volPayload,
-  }));
+	.on(getExercisesRequestFx.doneData, (state, payload) => ({
+		...state,
+		listExercise: exercisesRequestFacades(payload),
+	}))
+	.on(setSliderPos, (state, payload) => ({ ...state, sliderPos: payload }))
+	.on(getSelectedExerciseEvent, (state, payload) => {
+		const findSelectedExercise: ExerciseItem =
+			state.listExercise.find(
+				({ link }: ExerciseItem) => link === payload,
+			) ?? state.listExercise[0];
+		return {
+			...state,
+			selectedExercise: findSelectedExercise,
+			exerciseDelay: findSelectedExercise?.delay_exercise ?? 0,
+		};
+	})
+	.on(setDelayExercise, (state, payload) => ({
+		...state,
+		exerciseDelay: payload,
+	}))
+	.on(setVolumeNotification, (state, volPayload) => ({
+		...state,
+		volume: volPayload,
+	}));
 
 sample({
-  clock: getExercisesRequestFx.failData,
-  target: updateErrorEvent,
+	clock: getExercisesRequestFx.failData,
+	target: updateErrorEvent,
 });
 
 sample({ clock: sendNewExercise.doneData, target: getExercisesRequestFx });
 
 const $exerciseData = combine({
-  loading: getExercisesRequestFx.pending,
-  error: restore(getExercisesRequestFx.failData, null),
-  exerciseData: $exerciseStore,
+	loading: getExercisesRequestFx.pending,
+	error: restore(getExercisesRequestFx.failData, null),
+	exerciseData: $exerciseStore,
 });
 
-export { $exerciseStore, $exerciseData, getExercisesRequestFx };
+export { $exerciseData, $exerciseStore, getExercisesRequestFx };

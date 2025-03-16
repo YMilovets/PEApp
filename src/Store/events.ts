@@ -1,5 +1,6 @@
-import { createEvent } from "effector";
-import { ExerciseItem } from "../Types";
+import { createEvent } from 'effector';
+
+import { ExerciseItem } from '../Types';
 
 const updateErrorEvent = createEvent();
 const getSelectedExerciseEvent = createEvent<string | undefined>();
@@ -13,17 +14,17 @@ const setSelectedExercise = createEvent<ExerciseItem>();
 const clearExercise = createEvent();
 
 const setOrderExercise = createEvent<{
-  dragElementId: string;
-  dropElementId: string;
+	dragElementId: string;
+	dropElementId: string;
 }>();
 
 export {
-  getSelectedExerciseEvent,
-  updateErrorEvent,
-  setSliderPos,
-  setDelayExercise,
-  setVolumeNotification,
-  setSelectedExercise,
-  clearExercise,
-  setOrderExercise
+	clearExercise,
+	getSelectedExerciseEvent,
+	setDelayExercise,
+	setOrderExercise,
+	setSelectedExercise,
+	setSliderPos,
+	setVolumeNotification,
+	updateErrorEvent,
 };

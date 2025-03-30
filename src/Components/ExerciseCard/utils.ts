@@ -19,13 +19,11 @@ export default function getTimeDisplay(
 		status === CycleStatus.STOPPED ||
 		time === 0
 	) {
-		return (
-			<PauseIcon
-				className={style.exercisePagePauseIcon}
-				height={58}
-				width={58}
-			/>
-		);
+		return PauseIcon({
+			className: style.exercisePagePauseIcon,
+			height: 58,
+			width: 58,
+		});
 	}
 	return time || defaultTime;
 }

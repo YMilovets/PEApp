@@ -1,17 +1,12 @@
-import { ChangeEvent, useCallback, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
-import { useEvent } from 'effector-react';
 
 import { CycleStatus } from '../../Hooks/types';
-import useCycle from '../../Hooks/useCycle';
-import { createNotification } from '../../Shared';
-import { setDelayExercise, setVolumeNotification } from '../../Store/events';
 import { Input, InputGroup, InputLabel } from '../InputGroup';
 import Spoiler from '../Spoiler';
 
-import { ExerciseProps } from './ExerciseCard.type';
 import ExerciseCardTimer from './ExerciseCardTimer';
+import { ExerciseProps } from './types';
+import useExercise from './useExercise';
 
 import style from './ExerciseCard.module.css';
 
@@ -27,62 +22,23 @@ export default function ExerciseCard({
 	exerciseDelay,
 	volume,
 }: ExerciseProps) {
-	const navigate = useNavigate();
-	const [message, setMessage] = useState<string | null>();
-	const handleEndExercise = useCallback(async () => {
-		try {
-			setMessage(null);
-			await createNotification({
-				body: `Вы успешно выполнили упражнение "${title}"! Приступайте к новому.`,
-				title: 'Упражнение закончено',
-				onClick: () => navigate('/'),
-			});
-		} catch (error) {
-			setMessage((error as Error).message);
-		}
-	}, [title]);
-
-	const { start, step, status, time, play } = useCycle({
-		countRepeats: countRepeat || 0,
-		timeExercise: timeProgress || 0,
-		delayExercise: exerciseDelay || 0,
-		timePause: timePause || 0,
-		deltaTime: deltaTime || 0,
-		onCycleOver: handleEndExercise,
+	const {
+		handleChangeDelay,
+		handleChangeVolume,
+		handleStartExercise,
+		message,
+		status,
+		time,
+		play,
+		step,
+	} = useExercise({
+		countRepeats: countRepeat,
+		timeExercise: timeProgress,
+		delayExercise: exerciseDelay,
+		timePause,
+		deltaTime,
+		title,
 	});
-
-	const handleStartExercise = useCallback(async () => {
-		start();
-		try {
-			setMessage(null);
-			await createNotification({
-				title: 'Упражнение запущено',
-				body: `Запущено новое упражнение "${title}".`,
-			});
-		} catch (error) {
-			setMessage((error as Error).message);
-		}
-	}, [title]);
-
-	const changeDelayExercise = useEvent(setDelayExercise);
-	const handleChangeDelay = useCallback(
-		(e: ChangeEvent<HTMLInputElement>) => {
-			e.preventDefault();
-			if (status === CycleStatus.AFTER_LOADED) {
-				changeDelayExercise(+e.currentTarget.value);
-			}
-		},
-		[changeDelayExercise, status],
-	);
-
-	const changeVolumeExercise = useEvent(setVolumeNotification);
-	const handleChangeVolume = useCallback(
-		(e: ChangeEvent<HTMLInputElement>) => {
-			e.preventDefault();
-			changeVolumeExercise(+e.currentTarget.value);
-		},
-		[changeVolumeExercise],
-	);
 
 	return (
 		<section className={clsx(style.exercisePage, className)}>

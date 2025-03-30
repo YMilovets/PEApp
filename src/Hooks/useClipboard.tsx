@@ -11,22 +11,17 @@ function useClipboard(
 	>(e: TEventHandler) {
 		e.preventDefault();
 		try {
-			let permission = { state: '' };
+			let permission: globalThis.PermissionStatus;
 			// Проверка прав доступа на разрешение чтения из буфера обмена
 			try {
 				permission = await navigator.permissions.query({
 					name: 'clipboard-read' as globalThis.PermissionName,
 				});
 			} catch {
-				throw new Error(
-					translate('NotificationText', '0x006').toString(),
-				);
+				throw new Error(translate('NotificationText', '0x006'));
 			}
-
 			if (permission.state === 'denied') {
-				throw new Error(
-					translate('NotificationText', '0x008').toString(),
-				);
+				throw new Error(translate('NotificationText', '0x008'));
 			}
 
 			// Считываем первый элемент из буфера обмена
@@ -39,14 +34,10 @@ function useClipboard(
 				// Возвращаем изображение в формате blob по запрашиваемому MIME-типу
 				const blob = await clipboardFileItem.getType(imageType);
 				onGetImage(blob);
-				throw new Error(
-					translate('NotificationText', '0x005').toString(),
-				);
+				throw new Error(translate('NotificationText', '0x005'));
 			} else {
 				onGetImage(null);
-				throw new Error(
-					translate('NotificationText', '0x009').toString(),
-				);
+				throw new Error(translate('NotificationText', '0x009'));
 			}
 		} catch (err) {
 			onMessage?.((err as Error).message);

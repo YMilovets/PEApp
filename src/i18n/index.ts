@@ -6,10 +6,14 @@ import NotificationText from './notificationText';
 export default function translate(
 	root: string,
 	layerProp: TranslateProp,
-): TranslateValue {
+): string {
 	const listDictionaries: Record<
 		string,
-		Record<TranslateProp, TranslateValue>
+		Map<TranslateProp, TranslateValue>
 	> = { NotificationText, ExerciseText };
-	return listDictionaries[root] ? listDictionaries[root][layerProp] : '';
+	return (
+		listDictionaries[root]
+			? listDictionaries[root].get(layerProp) || layerProp
+			: layerProp
+	).toString();
 }

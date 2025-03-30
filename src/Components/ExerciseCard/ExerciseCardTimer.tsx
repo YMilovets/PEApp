@@ -10,7 +10,7 @@ import Button, { ButtonWrapper } from '../Button';
 import PauseIcon from '../Icons/PauseIcon';
 import StartIcon from '../Icons/StartIcon';
 
-import { ExerciseTimerProps } from './ExerciseCard.type';
+import { ExerciseTimerProps } from './types';
 import getTimeDisplay from './utils';
 
 import style from './ExerciseCard.module.css';

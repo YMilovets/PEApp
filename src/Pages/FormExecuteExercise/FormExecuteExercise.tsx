@@ -19,7 +19,7 @@ import {
 	getExecuteExerciseFx,
 	setExecuteExerciseFx,
 } from '../../Store/effects';
-import { clearExercise, setSelectedExercise } from '../../Store/events';
+import { setSelectedExercise } from '../../Store/events';
 import { $exerciseData, getExercisesRequestFx } from '../../Store/exercise';
 
 import style from './FormExecuteExercise.module.css';
@@ -47,13 +47,6 @@ function FormExecuteExercise() {
 	);
 
 	const [isSpoilered, setIsSpoilered] = useState(false);
-
-	useEffect(
-		() => () => {
-			clearExercise();
-		},
-		[],
-	);
 
 	const {
 		handleScrollPage,

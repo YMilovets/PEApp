@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import clsx from 'clsx';
 
 import Button from '../Button';
@@ -6,18 +5,11 @@ import ButtonWrapper from '../Button/ButtonWrapper';
 import { Input, InputGroup, InputLabel } from '../InputGroup';
 import Modal from '../Modal';
 
-import { ModalAuthProps } from './ModalAuth.type';
+import { ModalAuthProps } from './types';
 
 import style from './ModalAuth.module.css';
 
-function ModalAuth({ onCancel, onSign, errorMsg, onOpen }: ModalAuthProps) {
-	useEffect(
-		() => () => {
-			onOpen?.();
-		},
-		[],
-	);
-
+function ModalAuth({ onCancel, onSubmit, errorMsg }: ModalAuthProps) {
 	document.body.onkeydown = ({ key }) => {
 		if (key === 'Escape') onCancel?.();
 	};
@@ -32,7 +24,7 @@ function ModalAuth({ onCancel, onSign, errorMsg, onOpen }: ModalAuthProps) {
 					dangerouslySetInnerHTML={{ __html: errorMsg }}
 				/>
 			)}
-			<form onSubmit={onSign}>
+			<form onSubmit={onSubmit}>
 				<small id="loginLabel" className={style.formCaption}>
 					Введите имя пользователя системы
 				</small>

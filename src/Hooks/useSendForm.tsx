@@ -7,18 +7,16 @@ import {
 	sendNewImageExercise,
 } from '../Store/effects';
 
-import { SendFromProps } from './types';
-
-export default function useSendForm({
-	formAddParams,
-	onSend,
-	image,
-}: SendFromProps) {
+export default function useSendForm() {
 	const [modalError, setAuthError] = useState<string>();
 	const [formMessage, setFormMessage] = useState<string>();
-	const addFormRef = useRef<HTMLFormElement>(null);
+	const [sendParams, setSendParams] = useState<FormData | null>(null);
+	const [isOpen, setIsModalActive] = useState(false);
 
-	const onSignAuth = useCallback(
+	const addFormRef = useRef<HTMLFormElement>(null);
+	const [image, setImage] = useState<Blob | null>(null);
+
+	const handleSignAuth = useCallback(
 		async (e: FormEvent) => {
 			e.preventDefault();
 			const authFormData = new FormData(
@@ -45,11 +43,11 @@ export default function useSendForm({
 				}
 
 				try {
-					onSend();
-					if (image) formAddParams?.set('file', image);
+					setIsModalActive(false);
+					if (image) sendParams?.set('file', image);
 					const { name: imageInputName, message: imageMessage } =
 						await sendNewImageExercise({
-							formData: formAddParams,
+							formData: sendParams,
 							token,
 						});
 					if (imageInputName) {
@@ -61,7 +59,7 @@ export default function useSendForm({
 						throw new Error(imageMessage);
 					}
 					const { message, name } = await sendNewExercise({
-						formData: formAddParams,
+						formData: sendParams,
 						token,
 					});
 					if (name) {
@@ -74,6 +72,7 @@ export default function useSendForm({
 					}
 					setFormMessage(message);
 					addFormRef.current?.reset();
+					setAuthError('');
 				} catch (err) {
 					setFormMessage((err as Error).message);
 				}
@@ -81,15 +80,33 @@ export default function useSendForm({
 				setAuthError((err as Error).message);
 			}
 		},
-		[formAddParams],
+		[sendParams],
 	);
 
+	const handleCancel = useCallback(() => {
+		setIsModalActive(false);
+		setAuthError('');
+	}, []);
+
+	const handleSendExercise = useCallback((e: FormEvent) => {
+		e.preventDefault();
+		const formData = new FormData(e.currentTarget as HTMLFormElement);
+
+		setSendParams(formData);
+		setIsModalActive(true);
+		setFormMessage('');
+	}, []);
+
 	return {
-		onSignAuth,
+		handleCancel,
+		handleMessage: setFormMessage,
+		handleSendExercise,
+		handleSignAuth,
 		modalError,
 		formMessage,
 		addFormRef,
-		setAuthError,
-		setFormMessage,
+		image,
+		setImage,
+		isOpen,
 	};
 }

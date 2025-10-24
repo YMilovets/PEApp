@@ -45,7 +45,11 @@ export default function Header() {
 	return (
 		<header className={style.headerPage}>
 			<nav className={style.navigation}>
-				<Button onClick={handleShowMenu} status="primary">
+				<Button
+					onClick={handleShowMenu}
+					status="primary"
+					role="button"
+				>
 					<MenuIcon />
 				</Button>
 				<div className="logo ms-3">

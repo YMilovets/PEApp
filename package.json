@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "api": "json-server --watch ./src/Mock/api.json --port 4002",
-    "build-api": "cd /home/yan/www/local/peapp_api/storageJSON && ./publish.sh",
+		"build-api": "cd $HOME/www/local/peapp_api/storageJSON && ./publish.sh",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "deploy": "gh-pages -d build"

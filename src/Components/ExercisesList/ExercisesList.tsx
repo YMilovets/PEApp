@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useStore } from 'effector-react';
 
 import useClearSearch from '../../Hooks/useClearSearch';
@@ -15,6 +16,8 @@ export default function ExercisesList() {
 
 	useClearSearch('#global-search');
 
+	const CardContainer = memo(Card);
+
 	if (error) {
 		throw new Error(
 			`${translate(
@@ -25,6 +28,7 @@ export default function ExercisesList() {
 	}
 	if (loading)
 		return <p>{translate('NotificationText', '0x001') as string}</p>;
+
 	return (
 		<section className={style.listExercises}>
 			<div
@@ -34,7 +38,7 @@ export default function ExercisesList() {
 			>
 				{itemWithSearchFilter.length > 0 ? (
 					itemWithSearchFilter.map(({ img, title, action, link }) => (
-						<Card
+						<CardContainer
 							key={link}
 							img={img}
 							title={title}

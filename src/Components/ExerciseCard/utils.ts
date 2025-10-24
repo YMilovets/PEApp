@@ -25,5 +25,5 @@ export default function getTimeDisplay(
 			width: 58,
 		});
 	}
-	return time || defaultTime;
+	return Number(time || defaultTime);
 }

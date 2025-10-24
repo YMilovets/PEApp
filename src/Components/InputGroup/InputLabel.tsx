@@ -12,6 +12,9 @@ function InputLabel({
 }: InputLabelProp) {
 	return (
 		<label
+			style={{
+				background: 'var(--input-label-background)',
+			}}
 			htmlFor={linkedId}
 			className={clsx(
 				style.inputLabel,

@@ -14,6 +14,7 @@ function Button({
 	tabIndex,
 	'aria-label': ariaLabel,
 	title,
+	...props
 }: ButtonProp) {
 	const settingButton = {
 		disabled,
@@ -28,18 +29,19 @@ function Button({
 			...settingButton,
 			type: 'reset',
 			value: children?.toString(),
+			...props,
 		});
 	}
 	if (type === 'submit') {
 		return createElement(
 			'button',
-			{ ...settingButton, type: 'submit' },
+			{ ...settingButton, type: 'submit', ...props },
 			children,
 		);
 	}
 	return createElement(
 		'button',
-		{ ...settingButton, type: 'button' },
+		{ ...settingButton, type: 'button', ...props },
 		children,
 	);
 }

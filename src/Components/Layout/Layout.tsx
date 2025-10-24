@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Outlet } from 'react-router-dom';
 
@@ -9,7 +10,9 @@ function Layout() {
 		<>
 			<Header />
 			<ErrorBoundary FallbackComponent={ErrorMessage}>
-				<Outlet />
+				<Suspense fallback="Загрузка...">
+					<Outlet />
+				</Suspense>
 			</ErrorBoundary>
 		</>
 	);

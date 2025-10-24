@@ -95,7 +95,7 @@ function FormExecuteExercise() {
 				>
 					<div className={style.executePageSpoilerContainer}>
 						<Spoiler
-							captionRenderFn={null}
+							captionRenderFn={'\u00A0'}
 							style={{
 								'--spoiler-body-margin': '1rem 0 0',
 								'--spoiler-border-radius': '0.45rem',

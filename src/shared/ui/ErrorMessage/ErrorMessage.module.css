@@ -1,0 +1,8 @@
+.errorContainer {
+    padding: 2rem;
+    background: var(--ui-background-light);
+}
+
+.errorContainer p {
+    margin-top: 0;
+}

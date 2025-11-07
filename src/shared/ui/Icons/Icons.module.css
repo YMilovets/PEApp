@@ -1,0 +1,11 @@
+.menuIcon,
+.forwardIcon,
+.backwardIcon,
+.startIcon,
+.pauseIcon,
+.closeIcon,
+.menuIcon,
+.pasteIcon {
+	--icon-fill-color: var(--root-color-light);
+	fill: var(--icon-fill-color);
+}

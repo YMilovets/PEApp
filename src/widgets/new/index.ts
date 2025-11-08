@@ -14,3 +14,5 @@ export {
 	setIsOpenModal,
 	setModalAuthError,
 } from './model';
+export { default as FormAddExercise } from './ui/FormAddExercise';
+export { default as ModalFormSend } from './ui/ModalFormSend';

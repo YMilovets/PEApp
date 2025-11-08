@@ -130,13 +130,21 @@ function Control({ className }: ControlProps) {
 				</Button>
 			</ButtonGroup>
 			<div className={styles.exercisePageTimer}>
-				<small>{translate('ExerciseText', 'lastTimeRepeat')}</small>
+				<small
+					dangerouslySetInnerHTML={{
+						__html: translate('ExerciseText', 'lastTimeRepeat'),
+					}}
+				/>
 				<h1 className={styles.exercisePageValue}>
 					{getTimeDisplay(status, time, timeProgress)}
 				</h1>
 			</div>
 			<div className={styles.exercisePageTimer}>
-				<small>{translate('ExerciseText', 'countRepeat')}</small>
+				<small
+					dangerouslySetInnerHTML={{
+						__html: translate('ExerciseText', 'countRepeat'),
+					}}
+				/>
 				<h1 className={styles.exercisePageValue}>
 					{status === CycleStatus.FINISHED ||
 					status === CycleStatus.AFTER_LOADED

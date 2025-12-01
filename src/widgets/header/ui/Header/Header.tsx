@@ -1,5 +1,5 @@
 import { ChangeEvent, useCallback, useState } from 'react';
-import { Link, NavLink, useSearchParams } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 import { useUnit } from 'effector-react';
 
@@ -9,12 +9,14 @@ import {
 	BackwardIcon,
 	Button,
 	ButtonGroup,
+	CloseIcon,
 	ForwardIcon,
 	Input,
 	InputGroup,
 	InputLabel,
 	MenuIcon,
 	SearchIcon,
+	useGlobalSearch,
 } from '@/shared';
 import { useSlider } from '@/widgets/header';
 
@@ -26,7 +28,8 @@ export default function Header() {
 		setIsShowMenu(!isShowMenu);
 	}, [isShowMenu]);
 
-	const [, setSearchParams] = useSearchParams();
+	const { search, setSearchParams } = useGlobalSearch();
+	const { pathname } = useLocation();
 
 	const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
 		e.preventDefault();
@@ -37,12 +40,16 @@ export default function Header() {
 	const isRenderSlider = useUnit($isRenderSlider);
 	const { itemWithSearchFilter } = useFilterExercises();
 
-	const { moveLeftSlider, moveRightSlider } = useSlider({
-		loadingData: isRenderSlider && itemWithSearchFilter,
-		sliderID: 'slider-exercises',
-		gapSize: 32,
-		onMove: setSliderPosition,
-	});
+	const { moveLeftSlider, moveRightSlider, isDisableRight, isDisableLeft } =
+		useSlider({
+			loadingData: isRenderSlider && itemWithSearchFilter,
+			sliderID: 'slider-exercises',
+			gapSize: 32,
+			onMove: setSliderPosition,
+		});
+
+	const isRoot = pathname === '/';
+	const isCompactSearch = !isRoot && !(search && search !== '');
 
 	return (
 		<header className={style.headerPage}>
@@ -50,7 +57,7 @@ export default function Header() {
 				<Button onClick={handleShowMenu} status="primary" role="button">
 					<MenuIcon />
 				</Button>
-				<div className="logo ms-3">
+				<div className={style.logo}>
 					<Link className={style.navigationLogo} to="/">
 						PEApp
 					</Link>
@@ -60,11 +67,17 @@ export default function Header() {
 				</div>
 
 				<form
-					className={style.searchInputForm}
+					className={clsx(style.searchInputForm, {
+						[style.searchInputFormMaxWidth]: isCompactSearch,
+					})}
 					onSubmit={(e) => e.preventDefault()}
 				>
 					<InputGroup className={style.searchInputGroup}>
-						<InputLabel linkedId="global-search" position="left">
+						<InputLabel
+							className={style.searchInputLabel}
+							linkedId="global-search"
+							position="left"
+						>
 							Найти упражнение
 						</InputLabel>
 						<Input
@@ -73,7 +86,23 @@ export default function Header() {
 							name="global-search"
 							type="text"
 							onChange={handleChange}
+							value={search}
 						/>
+						{search && (
+							<Button
+								className={style.searchClose}
+								type="button"
+								aria-label="Очистить поиск"
+								title="Очистить поиск"
+								onClick={() => setSearchParams('')}
+							>
+								<CloseIcon
+									className={style.modalCloseIcon}
+									width={24}
+									height={24}
+								/>
+							</Button>
+						)}
 						<SearchIcon
 							className={style.searchInputIcon}
 							width={24}
@@ -86,26 +115,36 @@ export default function Header() {
 					</InputGroup>
 				</form>
 
-				<div className={style.sliderManager}>
-					<ButtonGroup>
-						<Button
-							onClick={moveLeftSlider}
-							status="primary"
-							className={style.sliderManagerBtn}
-						>
-							<BackwardIcon />
-						</Button>
-					</ButtonGroup>
-					<ButtonGroup>
-						<Button
-							onClick={moveRightSlider}
-							status="primary"
-							className={style.sliderManagerBtn}
-						>
-							<ForwardIcon />
-						</Button>
-					</ButtonGroup>
-				</div>
+				{(isRoot || search) && (
+					<div className={style.sliderManager}>
+						<ButtonGroup>
+							<Button
+								onClick={moveRightSlider}
+								status="primary"
+								className={style.sliderManagerBtn}
+								isDisabled={
+									isDisableRight ||
+									itemWithSearchFilter.length === 0
+								}
+							>
+								<BackwardIcon />
+							</Button>
+						</ButtonGroup>
+						<ButtonGroup>
+							<Button
+								onClick={moveLeftSlider}
+								status="primary"
+								className={style.sliderManagerBtn}
+								isDisabled={
+									isDisableLeft ||
+									itemWithSearchFilter.length === 0
+								}
+							>
+								<ForwardIcon />
+							</Button>
+						</ButtonGroup>
+					</div>
+				)}
 			</nav>
 			<nav
 				className={clsx(style.collapseMenu, {

@@ -1,14 +1,33 @@
 .listExercisesContainer {
-  display: grid;
-  grid-template-columns: repeat(1000, var(--card-width));
-  --card-width: 350px;
-  gap: 2rem;
-  padding: 2.5rem;
-  transition: transform .25s ease;
+	--list-background: var(--root-color-light);
+
+	display: grid;
+	grid-template-columns: repeat(1000, var(--card-width));
+	--card-width: 350px;
+	gap: 2rem;
+	margin: 2.5rem;
+	transition: transform 0.25s ease;
+	background: var(--list-background);
+	border-radius: 1em;
+}
+
+.listExercisesContainer.listExercisesContainerExist {
+	--list-background: transparent;
+}
+
+.listExercisesContainer.listExercisesContainerNonExist {
+	--list-background: var(--root-color-light);
+	--card-width: 100%;
 }
 
 .listExercises {
-  width: 100vw;
-  overflow: hidden;
-  background: var(--ui-background-light);
+	--root-background: var(--ui-background-light);
+
+	width: 100vw;
+	overflow: hidden;
+	background: var(--root-background);
+}
+
+.message {
+	padding: 0.5em 1.5em;
 }

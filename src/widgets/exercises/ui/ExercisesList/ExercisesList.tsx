@@ -1,4 +1,5 @@
 import { memo, useEffect } from 'react';
+import clsx from 'clsx';
 import { useUnit } from 'effector-react';
 
 import { CardExercise, useFilterExercises } from '@/entities/exercises';
@@ -10,9 +11,11 @@ import {
 	useClearSearch,
 } from '@/shared';
 
+import { ExercisesListProps } from './types';
+
 import style from './ExercisesList.module.css';
 
-export default function ExercisesList() {
+export default function ExercisesList({ className }: ExercisesListProps) {
 	const { itemWithSearchFilter, sliderPosition } = useFilterExercises();
 
 	const error = useUnit($exerciseStateError);
@@ -41,11 +44,14 @@ export default function ExercisesList() {
 	}
 
 	return (
-		<section className={style.listExercises}>
+		<section className={clsx(className, style.listExercises)}>
 			<div
 				style={{ transform: `translateX(${sliderPosition}px)` }}
 				id="slider-exercises"
-				className={style.listExercisesContainer}
+				className={clsx(style.listExercisesContainer, {
+					[style.listExercisesContainerExist]: isExistItems,
+					[style.listExercisesContainerNonExist]: !isExistItems,
+				})}
 			>
 				{isExistItems ? (
 					itemWithSearchFilter.map(({ img, title, action, link }) => (
@@ -58,7 +64,13 @@ export default function ExercisesList() {
 						/>
 					))
 				) : (
-					<p>{translate('NotificationText', '0x002')}</p>
+					<p
+						role="alert"
+						className={style.message}
+						dangerouslySetInnerHTML={{
+							__html: translate('NotificationText', '0x002'),
+						}}
+					/>
 				)}
 			</div>
 		</section>

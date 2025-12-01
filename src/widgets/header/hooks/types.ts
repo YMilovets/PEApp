@@ -9,6 +9,8 @@ export type SliderOptions = {
 
 export type SliderReturnType = {
 	xPos: number;
+	isDisableRight: boolean;
+	isDisableLeft: boolean;
 	moveLeftSlider: MouseEventHandler;
 	moveRightSlider: MouseEventHandler;
 };

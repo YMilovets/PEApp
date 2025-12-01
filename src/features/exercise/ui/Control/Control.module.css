@@ -43,12 +43,14 @@
 }
 
 .exercisePageTimerContainer {
+	grid-template-columns: var(--timer-grid-template-columns);
 	display: grid;
 	gap: 1.5em;
-	grid-column: 3;
-	grid-template-columns: minmax(166px, 1fr) minmax(166px, 1fr);
 	grid-template-rows: max-content 1fr;
 	grid-template-areas: 'timer-start-btn  timer-pause-btn';
+	flex: 1 0;
+
+	--timer-grid-template-columns: minmax(166px, 1fr) minmax(166px, 1fr);
 }
 
 .exercisePageTimerStartBtn {
@@ -136,4 +138,10 @@
 .exercisePageMessage {
 	grid-column: 1 / span 2;
 	margin-top: 0;
+}
+
+@media screen and (max-width: 800px) {
+	.exercisePageTimerContainer {
+		--timer-grid-template-columns: minmax(130px, 1fr) minmax(130px, 1fr);
+	}
 }

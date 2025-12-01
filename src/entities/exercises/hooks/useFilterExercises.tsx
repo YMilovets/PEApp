@@ -1,13 +1,11 @@
 import { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useUnit } from 'effector-react';
 
 import { $exerciseSliderPosition } from '@/entities/exercises';
-import { $exerciseState } from '@/shared';
+import { $exerciseState, useGlobalSearch } from '@/shared';
 
 export default function useFilterExercises() {
-	const [searchParams] = useSearchParams();
-	const search = searchParams.get('search')?.toLowerCase();
+	const { search } = useGlobalSearch();
 
 	const sliderPosition = useUnit($exerciseSliderPosition);
 

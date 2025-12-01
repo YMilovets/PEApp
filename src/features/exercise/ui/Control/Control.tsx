@@ -83,6 +83,7 @@ function Control({ className }: ControlProps) {
 	);
 
 	document.onkeyup = (e) => {
+		if ((e.target as Element)?.nodeName.toLowerCase() === 'input') return;
 		if (
 			(e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'ы') &&
 			(status === CycleStatus.FINISHED ||

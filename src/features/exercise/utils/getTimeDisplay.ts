@@ -21,6 +21,7 @@ export default function getTimeDisplay(
 		return PauseIcon({
 			height: 58,
 			width: 58,
+			style: { '--icon-fill-color': 'var(--root-text-color)' },
 		});
 	}
 	return Number(time || defaultTime);

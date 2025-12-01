@@ -137,3 +137,9 @@
 	grid-column: 1 / span 2;
 	margin-top: 0;
 }
+
+@media screen and (max-width: 428px) {
+	.exercisePageLabel {
+		display: none;
+	}
+}

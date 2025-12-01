@@ -31,7 +31,7 @@ async function getExistExecuteExerciseIndex(existId: number | string) {
 	const store = isExistExerciseTx.objectStore(EXECUTE_EXERCISE_STORE);
 	// Получаем значение по текущему уникальному полю id
 	const exerciseIndex = store.index('id');
-	const result = await exerciseIndex.getAll(existId);
+	const result: Array<ExerciseItem> = await exerciseIndex.getAll(existId);
 	const { exerciseId } = { ...result[0] };
 
 	return exerciseId;

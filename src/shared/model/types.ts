@@ -9,6 +9,7 @@ export type ExerciseItem = {
 	deltaTime?: number;
 	startDelay: number;
 	id: number | string;
+	exerciseId?: number;
 };
 
 export type ExercisesType = Array<ExerciseItem>;

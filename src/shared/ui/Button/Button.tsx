@@ -15,17 +15,17 @@ function Button(
 		children,
 		onClick,
 		className,
-		disabled,
 		type,
 		tabIndex,
 		'aria-label': ariaLabel,
 		title,
+		isDisabled,
 		...props
 	}: ButtonProp,
 	ref: RefObject<HTMLElement>,
 ) {
 	const settingButton = {
-		disabled,
+		disabled: isDisabled,
 		className: clsx(style.button, className),
 		onClick,
 		tabIndex,

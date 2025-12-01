@@ -1,6 +1,6 @@
-import { MutableRefObject } from 'react';
+import { MutableRefObject, SyntheticEvent } from 'react';
 
-export type OutsideClickProps = Partial<{
+export type OutsideClickProps<TElement = Element> = Partial<{
 	excluded: Array<MutableRefObject<HTMLElement | null>>;
-	onClick: () => void;
+	onClick: (e?: SyntheticEvent<TElement>) => void;
 }>;

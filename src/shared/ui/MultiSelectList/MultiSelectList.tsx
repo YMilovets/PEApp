@@ -52,8 +52,8 @@ function MultiSelectList({
 	);
 
 	const handleListSelect = useCallback(
-		(status: boolean) => (e: SyntheticEvent) => {
-			e.preventDefault();
+		(status: boolean) => (e?: SyntheticEvent<Element, Event>) => {
+			e?.preventDefault();
 			if (!isDisableSelected) setIsSelectedList(status);
 		},
 		[isDisableSelected],

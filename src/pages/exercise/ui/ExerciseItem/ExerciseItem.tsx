@@ -35,14 +35,16 @@ export default function ExerciseItem({
 					</p>
 				)}
 				<div className={styles.exercisePageManager}>
-					<figure className={styles.exercisePageImgContainer}>
-						<img
-							className={styles.exercisePageImg}
-							src={img}
-							alt=""
-						/>
-					</figure>
-					{controlItems}
+					<div className={styles.exercisePageManagerContainer}>
+						<figure className={styles.exercisePageImgContainer}>
+							<img
+								className={styles.exercisePageImg}
+								src={img}
+								alt=""
+							/>
+						</figure>
+						{controlItems}
+					</div>
 				</div>
 				<div
 					className={styles.exercisePageText}

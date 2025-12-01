@@ -26,7 +26,7 @@ function PanelExecute({
 	return (
 		<Panel
 			className={styles.executePage}
-			title={<span>Настроить автоматический запуск упражнений</span>}
+			title={<span>Настроить автозапуск упражнений</span>}
 		>
 			<Button
 				onClick={(e) => {

@@ -38,7 +38,7 @@ export default function useCycle({
 		},
 	});
 
-	const { start: startDelay } = useTimer({
+	const { start: startDelay, stop: delayStop } = useTimer({
 		initialTime: delayExercise,
 		onTimeOver: () => handleCycle(CycleStatus.STARTED),
 		onTimeStart() {
@@ -47,10 +47,16 @@ export default function useCycle({
 		},
 	});
 
+	function resetTimer() {
+		pauseStop();
+		stop();
+		delayStop();
+	}
+
 	function pausedCycle() {
 		switch (currentStatus.current) {
 			case CycleStatus.STARTED:
-				stop();
+				resetTimer();
 				currentStatus.current = CycleStatus.STOPPED;
 				prevStatus.current = CycleStatus.STARTED;
 				break;
@@ -110,6 +116,7 @@ export default function useCycle({
 		step: currentRepeat,
 		time,
 		play,
+		resetTimer,
 		prevStatus,
 	};
 }

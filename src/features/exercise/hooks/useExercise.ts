@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUnit } from 'effector-react';
 
 import { createNotification, translate } from '@/shared';
 
-import { $status } from '../model';
+import { $status, setStatus } from '../model';
+import { CycleStatus } from '../types';
 
 import { ExerciseReturnOptions } from './types';
 import useCycle from './useCycle';
@@ -32,7 +34,7 @@ export default function useExercise({
 	};
 
 	const status = useUnit($status);
-	const { start, step, time, play } = useCycle({
+	const { start, step, time, play, resetTimer } = useCycle({
 		countRepeats,
 		timeExercise,
 		delayExercise,
@@ -55,6 +57,13 @@ export default function useExercise({
 			onSetMessage((error as Error).message);
 		}
 	};
+
+	useEffect(() => {
+		return () => {
+			resetTimer();
+			setStatus(CycleStatus.AFTER_LOADED);
+		};
+	}, []);
 
 	return {
 		play,

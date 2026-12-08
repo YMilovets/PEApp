@@ -1,12 +1,12 @@
 import { ExercisesType } from '../../model/types';
 import { ExerciseApiResponse } from '../types';
 
-export default function exercisesRequestFacades(
-	payload: Array<ExerciseApiResponse>,
-): ExercisesType {
-	return payload.map(
+export default function exercisesRequestFacades(payload: {
+	docs: Array<ExerciseApiResponse>;
+}): ExercisesType {
+	return payload.docs.map(
 		({
-			img,
+			img: { url },
 			delay_exercise,
 			count_repeat,
 			delta_time,
@@ -14,11 +14,7 @@ export default function exercisesRequestFacades(
 			time_progress,
 			...props
 		}) => ({
-			img: [
-				import.meta.env.VITE_GLOBAL_API,
-				import.meta.env.VITE_PATH_IMAGES,
-				img,
-			].join('/'),
+			img: new URL(url, import.meta.env.VITE_GLOBAL_API).toString(),
 			countRepeat: count_repeat,
 			timeProgress: time_progress,
 			timePause: time_pause,

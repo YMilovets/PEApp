@@ -3,6 +3,7 @@ export { default as useClearSearch } from './hooks/useClearSearch';
 export { default as useClipboardImage } from './hooks/useClipboardImage';
 export { default as useGlobalSearch } from './hooks/useGlobalSearch';
 export { default as useOutsideClick } from './hooks/useOutsideClick';
+export { default as attachSearchParams } from './lib/attachSearchParams';
 export { default as translate } from './lib/i18n';
 export { $exerciseState, $exerciseStateError, $isRenderSlider } from './model';
 export { getExercisesRequestFx } from './model/effects';

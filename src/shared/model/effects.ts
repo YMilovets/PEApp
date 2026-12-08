@@ -1,9 +1,26 @@
 import { createEffect } from 'effector';
 
-export const getExercisesRequestFx = createEffect(async () => {
-	const url = `${import.meta.env.VITE_GLOBAL_API}/${
-		import.meta.env.VITE_GLOBAL_FILE
-	}`;
-	const exercises = await fetch(url);
-	return exercises.json();
-});
+import { attachSearchParams } from '@/shared';
+
+const EXERCISES_POINT = 'exercises';
+
+export const getExercisesRequestFx = createEffect(
+	async (limit: number = 100) => {
+		const searchParams = new URLSearchParams({
+			limit: limit.toString(),
+			sort: 'id',
+		});
+
+		const request = new Request(
+			[
+				import.meta.env.VITE_GLOBAL_API,
+				import.meta.env.VITE_GLOBAL_API_PATH,
+				attachSearchParams(EXERCISES_POINT, searchParams),
+			].join('/'),
+			{ method: 'GET' },
+		);
+
+		const exercises = await fetch(request);
+		return exercises.json();
+	},
+);

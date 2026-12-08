@@ -1,5 +1,5 @@
 export type ExerciseApiResponse = {
-	img: string;
+	img: { url: string };
 	title: string;
 	action: string;
 	link?: string;
